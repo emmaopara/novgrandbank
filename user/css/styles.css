@@ -1,0 +1,1395 @@
+:root{
+    --color-green: #00bf63;
+    --color-blue: #5271ff;
+    --color-text: #667ce1;
+    --color-textwhite:  #e3e8fa;
+    --color-bgcolor: #375747;
+    --color-hoverwhite:#effcf6;
+}
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    width: 100%;
+    background-color: white;
+    font-family: sans-serif;
+    font-size: 15px;
+}
+a{
+    text-decoration: none;
+}
+
+
+/*-------------------STYLING THE LOGIN PAGE---------------------*/
+
+
+.bodyDiv{
+    width: 100%;
+    height: 100vh;
+    background-color: var(--color-blue);
+    background-image: linear-gradient(50deg, var(--color-blue), var(--color-green));
+}
+
+.divHolder{
+    width: 75%;
+    height: 90vh;
+    overflow: hidden;
+    position: relative;
+    top: 2%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    background-color: rgb(242, 239, 234, 15%);
+    border: 4px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 30px;
+    box-shadow: 1px 1px 30px 0px #1b2654;
+    transition: 1.5s all ease-in-out;
+}
+
+.loginDiv, .loginDiv2 {
+    width: 50%;
+}
+
+.loginDiv2 {
+    position: static;
+}
+
+.loginDiv2 img{
+    display:block;
+    width: 70%;
+    margin: 50px auto ;
+}
+
+.loginDiv{
+    height: 100%;
+    position: static;
+    background-color: white;
+}
+.lf_logoholder{
+    width: 30%;
+    background-color: #2f7654;
+    background: linear-gradient(#2f7654, #6a9a83);
+    border-radius: 0px 15px 15px 0px ;
+    margin-top: 10px;
+    padding: 7px;
+    color: white;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.formClass{
+    width: 70%;
+    margin: 30px auto 0px;
+}
+
+.logtext{
+    margin-bottom: 40px;
+    color: var(--color-text);
+}
+
+.inputfield{
+    width: 100%;
+    margin-top: 15px;
+}
+.inputfield label{
+    display: block;
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+.inputfield input{
+    width: 100%;
+    padding: 5px;
+    font-size: 14px;
+    color: black;
+    background-color: white;
+    border: none;
+    border-bottom: 2px solid #667ce1;
+    outline: none;
+    color: #000000;
+    padding-bottom: 5px;
+}
+
+.showpass{
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.showpass label, .showpass input{
+    vertical-align: top;
+}
+
+.submitBtn {
+    width: 100%;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.submitBtn button{
+    width: 45%;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    border-radius: 20px;
+    border: none;
+    color: white;
+    padding: 10px;
+    background-color: var(--color-green);
+    background: linear-gradient(50deg, var(--color-blue) 50%, var(--color-green));
+    cursor: pointer;
+}
+
+.submitBtn button:hover{
+    background:var(--color-green);
+    transition: all ease;
+}
+.mop_div{
+    width: 70%;
+    margin: 15px auto 0px;
+    text-align: center;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.mop_div a{
+    color: var(--color-text);
+    text-decoration: underline;
+    display: block;
+    margin-bottom: 23px;
+}
+
+
+
+.error-message{
+    width: 40%;
+    display: flex;
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    padding: 10px;
+    background-color: rgb(252, 236, 236);
+    border: 5px solid red;
+    border-radius: 20px;
+    overflow: hidden;
+    user-select:none;
+    z-index: 2;
+}
+
+.errA {
+    width: 10%;
+    padding: 10px;
+}
+
+.errA span {
+    margin: 0px auto 0px;
+    font-size: 17px;
+    color: red;
+}
+
+.errB {
+    width: 90%;
+}
+
+.errB h4{
+    color: red;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-bottom: 5px;
+}
+
+.errB span {
+    float: right;
+    width: 18px;
+    height: 18px;
+    border-radius: 55px;
+    background-color: red;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.errB p {
+    color: rgb(28, 23, 23);
+}
+
+
+.success-message{
+    width: 40%;
+    display: flex;
+    position: fixed;
+    justify-content: space-between;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    padding: 10px;
+    background-color: rgb(226, 250, 215);
+    border: 5px solid green;
+    border-radius: 20px;
+    overflow: hidden;
+    user-select:none;
+    z-index: 2;
+}
+
+.succA {
+    width: 10%;
+    padding: 5px;
+}
+
+.succA span {
+    margin: 0px auto 0px;
+    font-size: 25px;
+    color: green;
+}
+
+.succB {
+    width: 90%;
+}
+
+.succB h4{
+    color: green;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-bottom: 5px;
+}
+
+.succB span {
+    float: right;
+    width: 18px;
+    height: 18px;
+    border-radius: 55px;
+    background-color: green;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.succB p {
+    color: rgb(28, 23, 23);
+}
+
+
+
+
+
+
+
+
+
+/*----------------------- MAIN HOMEPAGE STARTS HERE ---------------------------*/
+
+
+
+
+.sectionA{
+    width: 100%;
+    height: 100vh;
+    position: static;
+    overflow: hidden;
+}
+
+
+.desktop_Left_Navigation{
+    width: 20%;
+    height: 100vh;
+    position:static;
+    float: left;
+    display:block;
+    background-color: #375747;
+}
+
+.barLogo{
+    width: 100%;
+    position: static;
+    padding: 10px;
+}
+.barLogo img{
+    width: 100%;
+}
+
+.d_nav{
+    width: 100%;
+    margin-bottom: 10px;
+    margin-top: 7px;
+    display: block;
+    font-size: 18px;
+}
+
+.d_nav a{
+    width: 95%;
+    display: block;
+    border-radius: 5px;
+    margin: 0px auto 0px;
+    padding: 10px;
+    color: #e3e8fa;
+    font-family:Arial, Helvetica, sans-serif;
+    transition: background 0.15s ease-in-out;
+}
+
+.d_nav a:hover{
+    background-color:#effcf6;
+    color: var(--color-text);
+}
+
+#active{
+    background-color:#effcf6;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.d_nav i{
+    margin-right: 4px;
+}
+
+
+
+
+.right_Side_Div{
+    position: static;
+    width: 80%;
+    height: 100vh;
+    float: right;
+    overflow: hidden;
+    background-color: whitesmoke;
+}
+
+.right_Top_Nav{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px 5px 20px;
+    box-shadow: 0px 0px 1px 1px rgb(185, 185, 185);
+    background-color: white;
+}
+
+.hamburger{
+    display: none;
+}
+
+.rtp1{
+    width: 40%;
+    padding: 5px;
+    color: rgb(97, 96, 96);
+}
+
+.rtp2{
+    width: 20%;
+}
+
+.poHolder{
+    display: flex;
+    color: var(--color-text);
+    align-items: center;
+    justify-content:space-evenly;
+}
+
+.poHolder i{
+    color: var(--color-text);
+    font-size: 20px;
+}
+
+.poHolder img{
+    width: 15%;
+    border-radius: 55%;
+    vertical-align: middle;
+}
+
+.theText{
+    font-size: 16px;
+    color: rgb(97, 96, 96);
+}
+
+.poholder_dropdown{
+    width: 25%;
+    display: none;
+    position: absolute;
+    width:auto;
+    padding: 10px;
+    text-align: left;
+    top: 45px;
+    right: 28px;
+    background-color: black;
+}
+.poholder_dropdown ul{
+    list-style: none;
+}
+.poholder_dropdown li{
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgb(105, 104, 104);
+}
+.poholder_dropdown li a{
+    padding: 4px;
+    display: block;
+    color:#5271ff;
+}
+.poholder_dropdown li :hover{
+    transition: all .3s ease-in-out;
+    background-color: rgb(107, 106, 106);
+}
+
+.profile_closer{
+    display: none;
+}
+
+.mobileNavHolder{
+    display: none;
+}
+
+.balance_Div{
+    width: 40%;
+    padding: 10px;
+    position: static;
+    margin-top: 20px;
+    margin-left: 5px;
+    box-shadow: 0px 0px 2px 2px rgb(198, 194, 194);
+    background-color: white;
+    border-radius: 2px;
+}
+
+.baldiv_top{
+    width: 100%;
+    display: block;
+    font-weight: bold;
+    padding: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    background-color: white;
+}
+.baldiv_top span{
+    float: right;
+}
+.main_balance{
+    font-size: 25px;
+    letter-spacing: 1.5px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+}
+
+.to_transfer{
+    width: 100%;
+    margin-top: 15px;
+}
+
+.to_transfer a{
+    width: 30%;
+    padding: 5px;
+    font-size: 12px;
+    color: white;
+    background-color: purple;
+    border-radius: 4px;
+}
+
+.fav_transfer{
+    width: 100%;
+    margin-top: 30px;
+}
+
+.favt_top{
+    display: block;
+    font-weight: bold;
+    padding: 5px;
+    font-size: 14px;
+}
+.favt_top span{
+    font-weight: normal;
+    float: right;
+    font-size: 12px;
+}
+
+.fav_user{
+    display: block;
+    margin-bottom: 5px;
+    padding: 7px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+.fav_user img{
+    width: 35px;
+    height: 35px;
+    margin-right: 4px;
+    vertical-align: middle;
+    border-radius: 55px;
+}
+
+.transaction_Div{
+    width: 100%;
+    padding: 10px;
+    padding-bottom: 20px;
+}
+
+.tradiv_top{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.to_sort{
+    width: 45%;
+    font-size: 12px;
+}
+
+
+.to_sort input[type="text"]{
+    width: 70%;
+    padding: 5px;
+}
+
+.to_sort button{
+    padding: 5px;
+    border: none;
+    border-radius: 3px;
+    background-color: rgb(85, 96, 249);
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--color-textwhite);
+}
+
+.to_sort select{
+    padding: 5px;
+    border: 1px solid rgb(85, 96, 249);
+    border-radius: 5px;
+    background-color: var(--color-bgcolor);
+    color: var(--color-textwhite);
+}
+
+.transaction_Div table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.transaction_Div table thead{
+    text-align: left;
+    margin: 5px;
+    background-color: bisque;
+    text-align: center;
+}
+
+.transaction_Div table thead th{
+    padding: 5px;
+}
+
+.transaction_Div > table > tbody >tr{
+    border: 5px solid white;
+    border-spacing: 5px;
+    background-color: #e4e6e5;
+}
+
+.transaction_Div table td{
+    padding: 10px;
+    text-align: center;
+}
+
+.transaction_Div table td a{
+    text-decoration: underline;
+}
+
+.move_link{
+    display: inline;
+    margin-left: 10px;
+    padding: 4px;
+    background-color: rgb(85, 96, 249);
+    border-radius: 2px;
+}
+
+.move_link > a{
+    text-decoration: none;
+    font-size: small;
+    color: white;
+}
+
+
+/*-----------------------------------RECEIPT PAGE STYLING-----------------------------------*/
+
+
+.receipt_page{
+    width: 45%;
+    height: auto;
+    margin: 0 auto;
+    padding: 10px;
+    font-size: 13px;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: rgb(220, 220, 220);
+}
+
+.recpTop{
+    width: 100%;
+}
+
+.recep_divider{
+    border-bottom-width: 1px;
+    border-bottom-style: dashed;
+    border-bottom-color: black;
+    margin-bottom: 10px;
+    padding: 5px;
+}
+
+.hold_recptop img{
+    width: 20%;
+    display: inline-table;
+}
+.hold_recptop p{
+    display: inline-table;
+    float: right;
+    font-weight: bold;
+}
+.recpamount{
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 17px;
+    color: #00bf63;
+}
+.recpstatus{
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+.recpdate{
+    display: block;
+    text-align: center;
+    font-weight: lighter;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.recpbottom_info{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+.recpbottom_info p span{
+    display: block;
+    text-align: right;
+}
+
+
+.recpbottom_footer{
+    margin-top: 15px;
+    font-size: 10px;
+}
+
+
+
+/*-----------------------------------RECEIPT PAGE STYLING END HERE-----------------------------------*/
+
+
+
+
+
+
+
+/*-----------------------------------CUSTOMER SUPPORT PAGE STYLING STARTS HERE-----------------------------------*/
+
+.customer_service_div{
+    width: 100%;
+    height: 100%;
+    position: static;
+    padding: 5px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    background:repeating-linear-gradient(65deg, rgb(215, 241, 252)0%, rgb(2, 73, 117)65%, rgb(215, 241, 252)66%, rgb(215, 241, 252)75%, rgb(2, 73, 117)76%, rgb(2, 73, 117)100% );
+}
+
+.custFormHolder{
+    width: 50%;
+    height: 100%;
+}
+
+.cust{
+    width: 90%;
+    margin: 12px auto;
+    margin-bottom: 5px;
+}
+
+.cust label{
+    display: block;
+    margin-bottom: 5px;
+}
+
+.cust input{
+    width: 100%;
+    display: block;
+    padding: 5px;
+    padding-left: 10px;
+    border-radius: 10px;
+    border: 2px solid rgb(85, 96, 249);
+    outline:none;
+}
+
+.cust select{
+    width: 100%;
+    padding: 5px;
+    border-radius: 10px;
+    border: 2px solid rgb(85, 96, 249);
+    outline: none;
+}
+
+.custFormHolder button{
+    width: 100%;
+    margin: 10px auto;
+    padding: 10px;
+    font-weight: bold;
+    background-color: rgb(85, 96, 249);
+    color: white;
+    border-radius: 7px;
+    border: 2px solid rgb(184, 188, 241);
+    cursor: pointer;
+}
+
+.cust img{
+    width: 10%;
+    display: block;
+}
+
+.cust textarea{
+    width: 100%;
+    resize:none;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid rgb(85, 96, 249);
+    outline: none;
+}
+
+
+
+
+
+/*----------------------------------- BENEFICIARY STYLING SECTION ------------------------------------*/
+
+
+.benefic_div{
+    width: 100%;
+}
+
+.benefic_div table{
+    width: 90%;
+    margin: 20px auto;
+    background-color: transparent;
+    text-align: left;
+}
+
+.benefic_div table th{
+    padding: 5px;
+    background-color: #273780;
+    color: white;
+}
+
+.benefic_div table td{
+    padding: 5px;
+}
+.benefic_div table tr:nth-child(even){
+    background-color: #95f6c7;
+}
+
+
+.pageDiv{
+    width: 100%;
+    position: static;
+    overflow: auto;
+}
+
+.cardHolderDiv{
+    width: 45%;
+    margin: 0 auto;
+    padding: 10px;
+    position: static;
+    /*background-image: linear-gradient(#4b4a4a, #5a4c4c );*/
+}
+
+.cardFront{
+    position:relative;
+    display: flex;
+    border-radius: 3px;
+    width: 35%;
+    max-height: 35%;
+    padding: 10px;
+    color: white;
+    margin: 0px auto;
+    overflow: hidden;
+    background: repeating-linear-gradient(45deg, var(--color-blue), var(--color-green));
+}
+
+.prt1{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.prt1:last-of-type{
+    gap: 10px;
+}
+
+.clouding1{
+    position: absolute;
+    width: 8%;
+    height: 150px;
+    left: 20%;
+    top: -10%;
+    transform: skew(30deg);
+    background-color:slateblue;
+}
+
+.clouding1:nth-child(2){
+    top: -60%;
+    left: 75%;
+}
+
+.clouding1:nth-child(3){
+    top: 55%;
+    left: 66%;
+}
+
+.name-design{
+    position: relative;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    color:ghostwhite;
+    font-style: italic;
+}
+
+.name-design span{
+    font-style:normal;
+}
+
+.name-design span:first-of-type {
+    color: var(--color-green);
+    font-size: 20px;
+    text-transform: capitalize;
+}
+
+.name-design span:last-of-type{
+    color: var(--color-blue);
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.scratch{
+    position: relative;
+    width: 30px;
+    height: 25px;
+    border-radius: 3px;
+    border: 0;
+    background: silver;
+}
+
+.card-name{
+    position: relative;
+    text-transform: uppercase;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: ghostwhite;
+    font-size: 13px;
+}
+
+.card-text{
+    position: relative;
+    text-align: right;
+    padding: 5px;
+    font-size: 12px;
+}
+
+.card-number{
+    position: relative;
+    letter-spacing: 1px;
+    left: -30%;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.card-type{
+    position: relative;
+    text-align: right;
+}
+
+.cardDetailsHolder{
+    width: 95%;
+    margin: 5px auto;
+}
+
+.cardDetailsHolder details{
+    padding: 5px;
+    border: 2px solid #5c8e75 ;
+    border-radius: 5px;
+}
+
+.cardDetailsHolder summary{
+    padding: 5px;
+    margin-bottom: 10px;
+    background: var(--color-bgcolor);
+    color: white;
+}
+
+.cardDetailsHolder ul{
+    list-style: none;
+    background-color:#e3e8fa;
+}
+
+.cardDetailsHolder li{
+    padding: 10px;
+}
+
+.cardDetailsHolder li span{
+    font-weight: bold;
+}
+
+.transferHolder{
+    width: 80%;
+    margin: 10px auto 0;
+}
+
+.transferHolder h2{
+    text-align: center;
+    color: #484747;
+    margin-bottom: 10px;
+}
+
+.tinfo{
+    width: 70%;
+    margin: 10px auto;
+    border: 1px solid rgb(68, 132, 244);
+    border-radius: 5px;
+    background-color: rgb(208, 221, 243);
+    color: rgb(68, 132, 244);
+    padding: 5px;
+    font-size: 12px;
+}
+
+.inputdiv, .inputdiv2{
+    width: 70%;
+    margin: 10px auto 10px;
+}
+
+.inputdiv input{
+    width: 100%;
+    margin: 0 auto;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    box-shadow: 0px 2px 2px 2px rgba(0, 0, 0, 50%);
+    transition: border .3s ease-in-out;
+    font-size: 1rem;
+    color: var(--color-text);
+    font-weight: bold;
+}
+
+.inputdiv input::placeholder{
+    font-size: 0.8rem;
+    color: var(--color-text);
+    font-weight: bold;
+}
+
+.inputdiv input:focus{
+    outline-offset: unset;
+    background-color: #d6f0e3;
+    color:  var(--color-text);
+    outline: none;
+}
+
+.inputdiv:last-of-type{
+    margin-top: 25px;
+}
+
+.inputdiv button{
+    width: 100%;
+    padding: 15px;
+    border: 2px solid  #19995b;
+    border-radius: 15px;
+    font-size: 17px;
+    color:white;
+    font-weight: bold;
+    background-color: #00bf63;
+    background: linear-gradient(#01c968, #08ca6c);
+    cursor: pointer;
+}
+
+.rednote button{
+    background-color: #e5642c;
+    background: linear-gradient(#e64a07, #e95211);
+    border: 2px solid  #c63d03;
+}
+
+.inputdiv select{
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    box-shadow: 0px 2px 2px 2px rgba(0, 0, 0, 50%);
+    transition: border .3s ease-in-out;
+    font-size: 1rem;
+    color: var(--color-text);
+    font-weight: bold;
+}
+
+.inputdiv2 h4{
+    text-align: center;
+}
+
+.inputdiv2 small{
+    display: block;
+    margin-bottom: 3px;
+}
+
+.inputdiv2 span{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#get-card-btn{
+    width: 100px;
+    padding: 5px;
+    border: 3px solid var(--color-bgcolor);
+    color: white;
+    background: #396951;
+    background-image: linear-gradient(#396951, #30664b);
+    cursor: pointer;
+}
+
+#getInfo{
+    margin-bottom: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* For tabs min 1114px*/
+
+@media (max-width: 1114px) {
+    .divHolder{
+        width: 95%;
+    }
+
+    .lf_logoholder{
+        width:50%;
+        font-weight: 700;
+    }
+
+    .poHolder img{
+        width: 30%;
+    }
+
+    .desktop_Left_Navigation{
+        width: 30%;
+    }
+
+    .right_Side_Div{
+        width: 70%;
+    }
+
+    .balance_Div{
+        width: 70%;
+    }
+
+    .custFormHolder{
+        width: 100%;
+    }
+
+    .cardFront{
+        width: 60%;
+    }
+
+    .transferHolder{
+        width: 90%;
+    }
+
+    .transferHolder input{
+        width: 100%;
+    }
+
+    .inputdiv, .inputdiv2{
+        width: 95%;
+    }
+        
+    .receipt_page{
+        width: 95%;
+        height: auto;
+    }
+}
+
+
+/*? A different view (Mobile view) entirely*/
+
+@media(max-width: 810px){
+
+    .divHolder{
+        width: 100%;
+        height: 100%;
+        position: static;
+        left: 0;
+        transform: translate(0, 0);
+        border-radius: 0px;
+    }
+
+    .loginDiv{
+        width: 100%;
+        position: absolute;
+        background-color: rgba(255, 255, 255, 0.855);
+    }
+
+    .loginDiv2{
+        width: 100%;
+    }
+
+    .inputfield input{
+        padding: 10px;
+        font-size: 17px;
+    }
+   
+    .submitBtn button{
+        width: 55%;
+        font-family:Verdana, Geneva, Tahoma, sans-serif;
+        border-radius: 55px;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .error-message, .success-message {
+        width: 90%;
+    }
+
+    /* Mobile Header responsive view*/
+    
+    .desktop_Left_Navigation{
+        display: none;
+    }
+
+    .right_Side_Div{
+        width: 100%;
+        padding-bottom: 30px;
+    }
+
+    .hamburger{
+        display: flex;
+        width: 12%;
+        background: rgb(236, 234, 234);
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px;
+        cursor: pointer;
+        user-select: none;
+        border: 1px solid rgb(177, 175, 175);
+    }
+
+    .dlinebars{
+        width: 40%;
+    }
+
+    .hLine{
+        width: 80%;
+        padding: 1px;
+        border-radius: 20px;
+        margin-bottom: 3px;
+        background-color: #000000;
+    }
+
+    .rtp1{
+        display: none;
+    }
+
+    .poHolder img{
+        width: 25%;
+    }    
+
+    .desktop_Left_Navigation{
+        display: none;
+    }
+
+    .mobileNavHolder{
+        display: flex;
+        position: fixed;
+        left: -100%;
+        height: 100vh;
+        width: 100%;
+        background-color: rgb(0, 0, 0, 0.7);
+        transition: all 0.15s ease-in-out;
+        z-index: 3;
+    }
+
+    .mobile_Left_Navigation{
+        display: block;
+        width: 80%;
+        overflow: auto;
+        background-color: darkblue;
+    }
+
+    .hamburger2{
+        display: block;
+        width: auto;
+        background: rgb(246, 230, 230, 0.8);
+        text-align: center;
+        padding: 5px 12px 5px 12px;
+        cursor: pointer;
+        user-select: none;
+        border: 1px solid rgb(177, 175, 175);
+    }
+
+    .closeMenuDiv{
+        display: inline-table;
+        right: -16%;
+    }
+
+    .pageDiv{
+        width: 100%;
+        position: static;
+        height: 100%;
+    }
+
+    .transaction_Div{
+        overflow: auto;
+    }
+
+    .custFormHolder{
+        width: 100%;
+    }
+
+    .cust label, .cust input, .cust textarea, .cust button{
+        font-size: 17px;
+    }
+
+    .to_sort input[type="text"]{
+        padding: 5px;
+        font-size: 17px;
+    }
+
+    .cardHolderDiv{
+        width: 100%;
+    }
+    .cardFront{
+        width: 45%;
+    }
+
+    
+    .transferHolder{
+        width: 95%;
+    }
+
+    .inputdiv, .inputdiv2{
+        width: 100%;
+    }
+
+        
+    .receipt_page{
+        width: 95%;
+        height: auto;
+    }
+
+    
+
+
+
+}
+
+
+@media (min-width: 768px) {
+    .transaction_Div table{
+        width: 100%;
+    }
+}
+
+
+
+/* Exclusive for iportant sizings for mobiles below 480px */
+
+
+@media (max-width: 480px){
+
+    .formClass{
+        width: 90%;
+        margin: 30px auto 0px;
+    }
+
+    .hamburger{
+        width: 20%;
+    }
+
+    .balance_Div{
+        margin: 20px auto;
+        width: 90%;
+    }
+
+    .transaction_Div table{
+        width: 150%;
+    }
+
+    .rtp2{
+        width: 40%;
+    }
+    
+    .move_link{
+        display: block;
+    }
+
+    .tradiv_top{
+        display: block;
+    }
+
+    .to_sort{
+        width: 100%;
+    }
+
+    .to_sort:first-child{
+        margin-bottom: 12px;
+    }
+
+    .to_sort input[type="text"]{
+        width: 80%;
+    }
+
+    .cardFront{
+        width: 95%;
+    }
+
+}
