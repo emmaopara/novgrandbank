@@ -1,4 +1,16 @@
 <?php require_once("header.php"); ?>
+<?php
+    $SQL = "SELECT * FROM card_tb WHERE recycle = 'False' AND status = 'Available' ORDER BY card_id asc LIMIT 1";
+    $results = mysqli_query($link, $SQL);
+    foreach($results as $result) {
+        $card_id = $result['card_id'];
+        $card_no = $result['card_no'];
+        $card_cvv = $result['card_cvv'];
+
+    }
+    $date_initiated = date('d-m-Y');
+
+?>
 
 <section>
     <div class="pageDiv">
@@ -41,29 +53,54 @@
 
         </div>
 
+        <?php
+            if (isset($_SESSION['card_success'])){
+            echo"<div class='success-message' id='successMsg'>
+                <div class='succA'>
+                    <span>&#x2714;</span>
+                </div>
+                <div class='succB'>
+                    <h4>Error! <span id='succIcon' onclick='closeSuccessMessage()'>&#10005;</span> </h4>
+                    <p> " . $_SESSION['card_success'] . "</p>
+                </div> 
+
+            </div> ";
+            unset($_SESSION['card_success']);
+    }
+
+        ?>
+
 
         <div class="cardDetailsHolder">
             <h2>Card Information</h2>
             <details>
-                <summary>View card details</summary>
 
-                <p id="getInfo">Don't have a card? Get one now!</p>
-                <form action="generate_card.php" method="POST">
-                    <input type="hidden" name="card_number" value="">
-                    <input type="hidden" name="card_name" value="">
-                    <input type="hidden" name="card_cvv" value="">
-                    <input type="hidden" name="card_expiry" value="">
-                    <input type="hidden" name="date_initiated" value="">
+                <?php
+                    echo"<summary>View card details</summary>";
+                    echo"<ul>";
+                        if($have_card === "No"){
+                            echo'
 
-                    <button type="button" name="" id="get-card-btn">Get card now</button>
-                    
-                </form>
-                <ul>
-                    <li><span>Card number:</span> 5460 2344 4334 55001 &#128203</li>
-                    <li><span>Card name:</span> Opara emmanuel obinna &#128203</li>
-                    <li><span>exp. date:</span> 22/26 &#128203</li>
-                    <li><span>cvv:</span> 266 &#128203</li>
-                </ul>
+                            <p id="getInfo">Dont have a card? Get one now!</p>
+                            <form action="generate_card.php" method="POST">
+                                <input type="hidden" name="card_number" value="<?php echo"$card_no";?>">
+                                <input type="hidden" name="user_name" value="<?php echo"$user_name";?>">
+                                <input type="hidden" name="card_cvv" value="<?php echo"$card_cvv";?>">
+                                <input type="hidden" name="date_initiated" value="<?php echo"$date_initiated";?>">
+                                <input type="hidden" name="card_id" value="<?php echo"$card_id";?>">
+
+                                <button type="submit" name="get-card-btn" id="get-card-btn">Get card now</button>
+                                
+                            </form>';
+                        }else{
+                            echo'
+                            <li><span>Card number:</span> 5460 2344 4334 55001 &#128203</li>
+                            <li><span>Card name:</span> Opara emmanuel obinna &#128203</li>
+                            <li><span>exp. date:</span> 22/26 &#128203</li>
+                            <li><span>cvv:</span> 266 &#128203</li>';
+                        }
+                    echo"</ul>";
+                ?>
             </details>
         </div>
 

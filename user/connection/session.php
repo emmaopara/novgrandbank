@@ -55,6 +55,7 @@
             $last_seen = $result['last_seen'];
 
             $pword = $result['pword'];
+            $have_card = $result['have_card'];
 
         }
 
